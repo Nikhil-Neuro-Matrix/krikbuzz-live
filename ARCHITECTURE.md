@@ -6,19 +6,24 @@ flowchart LR
   S[Ball simulator] --> D[(SQLite)]
   S --> H
   A --> D
-  S & A --> G[Gemini]
+  S --> G[Gemini]
+  A --> G
 ```
 ## Data model
-users(role) · matches · balls(seq, cycle, innings, over, batter, bowler, commentary) · predictions(unique per user, cycle, innings, over) · chat
+- users (name, email, password hash, role)
+- matches
+- balls (seq, cycle, innings, over, batter, bowler, commentary)
+- predictions (one per user, cycle, innings and over)
+- chat
 
 ## Decisions
-- `seq` is a global increasing integer. A client reconnects with `since=seq`; replay runs synchronously before the socket joins live fan-out, so order is kept.
+- `seq` is an increasing integer. A client reconnects with `since=seq` and gets missed balls before live ones.
 - Predictions close when the first delivery of an over is stored.
-- AI never blocks the feed: a plain line is stored and sent first, AI text follows.
-- Grounding: common stats come from SQL; AI replies with a number absent from the data are rejected.
+- AI never blocks the live feed. Commentary is generated in batches of 6 balls.
+- Common stats come from SQL. AI replies with numbers absent from the data are rejected.
 
 ## Trade-offs and limits
-- One instance, SQLite, in-memory chat limiter. No Redis.
-- The number check does not prove a number is attached to the right player.
-- Free LLM quota cannot cover every ball; plain lines are used when it runs out, and chat returns 503 if moderation is unavailable.
-- At 100,000 fans, single-process fan-out breaks first: add Redis pub/sub, several hub instances and Postgres.
+- One server instance with SQLite; no Redis.
+- The number check does not prove a number belongs to the right player.
+- Free AI quota can run out; chat then returns 503.
+- At 100,000 fans, single-server fan-out breaks first.
