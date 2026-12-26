@@ -18,7 +18,7 @@ if (!process.env.JWT_SECRET) {
 const app = express(), server = http.createServer(app);
 const origin = ["http://localhost:5173", process.env.CLIENT_URL].filter(Boolean);
 app.set("trust proxy", 1);
-app.use(cors({ origin }), express.json({ limit: "20kb" }), rateLimit({ windowMs: 60000, limit: 3000 }));
+app.use(cors(), express.json({ limit: "20kb" }), rateLimit({ windowMs: 60000, limit: 3000 }));
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/matches", matches, predictions, chat, ask);
