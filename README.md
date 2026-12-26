@@ -1,22 +1,27 @@
 # Krikbuzz Live
 Real-time cricket match centre with a looping demo match (fictional players).
 
-## Setup (Node 20 or 22)
-1. `cd server && cp .env.example .env`, fill it in, then `npm install && npm run dev`
-2. `cd client && cp .env.example .env && npm install && npm run dev`
+## Live demo
+- Website: https://krikbuzz-live-two-phi.vercel.app
+- API: https://krikbuzz-live-8e5f.onrender.com
+
+## Test login
+- Admin: nikhil@cricbuzz.com/nikhil@111
+- Fan: use Sign up
+
+## Setup (Node 22)
+1. `cd server`, copy `.env.example` to `.env`, fill it in, then `npm install` and `npm run dev`
+2. `cd client`, copy `.env.example` to `.env`, then `npm install` and `npm run dev`
 3. Open http://localhost:5173. Tests: `cd server && npm test`
 
-## Test logins
-- Admin: value of ADMIN_EMAIL / ADMIN_PASSWORD (add the live test login here)
-- Fan: sign up in the app
-
 ## Feature status
-Done: M1-M6, G2. Not done: G1 (Redis), bonus items. AI paths need GEMINI_API_KEY.
+Done: M1-M7, G2. Not done: G1 (Redis), bonus items.
 
-## Deploy
-Render (root `server`): `npm install`, `npm start`; set the env vars, CLIENT_URL, and DB_PATH on a persistent disk.
-Vercel (root `client`): set VITE_API_URL (https://HOST/api) and VITE_SOCKET_URL (https://HOST).
+## Known limits
+- Free hosting: the server sleeps when idle and SQLite data resets on restart.
+- Free Gemini quota: AI features can be unavailable when the limit is reached.
+- CORS is open to all origins.
 
 ## AI usage log
-- Claude (Anthropic): login and dashboard animations, raw WebSocket hub, simulator loop and player data, AI guardrails, tests, README and ARCHITECTURE drafts.
-- Add here: other tools used, and what you wrote or changed yourself.
+- Claude (Anthropic): wrote most of the upgrade code, tests and docs, and helped with deployment steps.
+- Me: GitHub setup, deployment on Render and Vercel, environment variables, manual testing.
